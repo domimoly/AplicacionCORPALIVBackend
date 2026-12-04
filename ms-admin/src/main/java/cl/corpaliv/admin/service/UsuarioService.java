@@ -50,7 +50,7 @@ public class UsuarioService {
         usuario.setNombre(request.getNombre());
         usuario.setCorreo(correo);
         usuario.setClaveHash(passwordEncoder.encode(request.getClave()));
-        usuario.setActivo(request.isActivo());
+        usuario.setActivo(request.estaActivo());
         usuario.setRol(buscarRol(request.getRolId()));
         return usuarioRepository.save(usuario);
     }
@@ -67,7 +67,7 @@ public class UsuarioService {
 
         existente.setNombre(request.getNombre());
         existente.setCorreo(correo);
-        existente.setActivo(request.isActivo());
+        existente.setActivo(request.estaActivo());
         existente.setRol(buscarRol(request.getRolId()));
         // La clave solo se cambia si viene en la petición
         if (request.getClave() != null && !request.getClave().isBlank()) {

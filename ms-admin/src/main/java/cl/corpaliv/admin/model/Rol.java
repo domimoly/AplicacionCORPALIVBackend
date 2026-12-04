@@ -9,7 +9,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-// ROL de un usuario: GESTOR (gestiona solicitudes y contenidos) o ADMIN (además administra usuarios).
+// ROL de un usuario: ADMIN, GESTOR, ANALISTA o COLABORADOR (ver el enum RolSistema).
 // EXPLICAR: @Entity convierte esta clase en una TABLA de la base de datos (tabla 'rol') y cada atributo en una columna.
 // Lombok: @Data crea los getters y setters; @NoArgsConstructor y @AllArgsConstructor crean los constructores.
 @Entity

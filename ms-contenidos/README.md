@@ -16,7 +16,7 @@ cl.corpaliv.contenidos
 ```
 
 ## Endpoints
-`🔓` = público (lo usa cualquier visitante de la app) · `🔒` = requiere token JWT de un gestor (`Authorization: Bearer <token>`)
+`🔓` = público (lo usa cualquier visitante de la app) · `🔒` = requiere token JWT con rol ADMIN o GESTOR (`Authorization: Bearer <token>`); en las listas `/admin` también entra el ANALISTA (solo lectura)
 
 | Recurso | GET lista 🔓 | GET /admin 🔒 | GET /{id} 🔓 | GET /{id}/exists 🔓 | POST 🔒 | PUT /{id} 🔒 | DELETE /{id} 🔒 |
 |---|---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ cl.corpaliv.contenidos
 | `/historias` | ✅ publicadas | ✅ todas | ✅ | – | ✅ | ✅ | ✅ |
 | `/indicadores` | ✅ publicados | ✅ todos | ✅ | – | ✅ | ✅ | ✅ |
 
-Códigos: `200` ok · `201` creado · `204` eliminado · `400` datos inválidos · `401` falta token · `404` no existe.
+Códigos: `200` ok · `201` creado · `204` eliminado · `400` datos inválidos · `401` falta token · `403` el rol del token no tiene permiso (por ejemplo un COLABORADOR) · `404` no existe.
 
 ## Reglas de negocio
 - Los visitantes solo ven contenido **PUBLICADO** (`estadoPublicacion` o `publicado`). Los borradores solo se ven con token en `/admin`.

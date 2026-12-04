@@ -30,6 +30,12 @@ public class UsuarioRequest {
     @NotNull(message = "El rol es obligatorio")
     private Long rolId;
 
-    // Por defecto un usuario nuevo está activo
-    private boolean activo = true;
+    // EXPLICAR: es Boolean (con mayúscula) y no boolean: así, si el JSON no trae "activo", llega null en vez de dar error 400.
+    // Con boolean simple, Jackson 3 rechazaba el JSON cuando faltaba este campo.
+    private Boolean activo = true;
+
+    // Por defecto un usuario nuevo está activo: solo queda inactivo si se envía "activo": false
+    public boolean estaActivo() {
+        return activo == null || activo;
+    }
 }

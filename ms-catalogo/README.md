@@ -16,14 +16,14 @@ cl.corpaliv.catalogo
 ```
 
 ## Endpoints
-`🔓` = público (lo usa cualquier visitante de la app) · `🔒` = requiere token JWT de un gestor (`Authorization: Bearer <token>`)
+`🔓` = público (lo usa cualquier visitante de la app) · `🔒` = requiere token JWT con rol ADMIN o GESTOR (`Authorization: Bearer <token>`); en `/productos/admin` también entra el ANALISTA (solo lectura)
 
 | Recurso | GET lista 🔓 | GET /admin 🔒 | GET /{id} 🔓 | GET /{id}/exists 🔓 | POST 🔒 | PUT /{id} 🔒 | DELETE /{id} 🔒 |
 |---|---|---|---|---|---|---|---|
 | `/productos` | ✅ publicados | ✅ todos | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `/categorias` | ✅ | – | ✅ | – | ✅ | ✅ | ✅ |
 
-Códigos: `200` ok · `201` creado · `204` eliminado · `400` datos inválidos · `401` falta token · `404` no existe.
+Códigos: `200` ok · `201` creado · `204` eliminado · `400` datos inválidos · `401` falta token · `403` el rol del token no tiene permiso (por ejemplo un COLABORADOR) · `404` no existe.
 
 ## Reglas de negocio
 - Los visitantes solo ven productos **publicados** (`publicado = true`). Los no publicados solo se ven con token en `/productos/admin`.

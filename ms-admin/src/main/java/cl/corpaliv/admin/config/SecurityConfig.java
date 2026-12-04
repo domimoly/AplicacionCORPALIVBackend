@@ -23,8 +23,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 // SEGURIDAD de ms-admin. Este es el ÚNICO microservicio que FIRMA tokens (los demás solo los validan).
-// EXPLICAR: el login es público (si no, nadie podría entrar). La administración de usuarios y roles
-// solo la puede usar un token con rol ADMIN. Cualquier otra ruta pide un token válido.
+// EXPLICAR: el login, el registro y la recuperación de clave son públicos (la persona aún no tiene sesión).
+// La administración de usuarios y roles solo la puede usar un token con rol ADMIN.
+// Cualquier otra ruta (por ejemplo /auth/perfil) pide un token válido, de cualquier rol.
 @Configuration
 public class SecurityConfig {
 
@@ -38,7 +39,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/doc/**", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/auth/login", "/auth/registro",
+                        "/auth/recuperar", "/auth/restablecer").permitAll()
                 // hasRole("ADMIN") revisa que el token traiga el rol ADMIN
                 .requestMatchers("/usuarios/**", "/roles/**").hasRole("ADMIN")
                 .anyRequest().authenticated()

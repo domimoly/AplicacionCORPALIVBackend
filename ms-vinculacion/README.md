@@ -21,7 +21,7 @@ cl.corpaliv.vinculacion
 ```
 
 ## Endpoints
-`🔓` = público (lo usa cualquier visitante de la app) · `🔒` = requiere token JWT de un gestor (`Authorization: Bearer <token>`)
+`🔓` = público (lo usa cualquier visitante de la app) · `🔒` = requiere token JWT: ver solicitudes (`GET`) lo pueden hacer ADMIN, GESTOR y ANALISTA; cambiar el estado (`PATCH`) y eliminar (`DELETE`) solo ADMIN y GESTOR (`Authorization: Bearer <token>`)
 
 | Método y ruta | Acceso | Qué hace |
 |---|---|---|
@@ -34,7 +34,7 @@ cl.corpaliv.vinculacion
 | `PATCH /solicitudes/{id}/estado` | 🔒 | Cambia el estado: `{"estado":"EN_REVISION","observacion":"..."}` |
 | `DELETE /solicitudes/{id}` | 🔒 | Elimina la solicitud y su historial (`204`) |
 
-Códigos: `200` ok · `201` creada · `204` eliminada · `400` datos inválidos · `401` falta token · `404` no existe · `503` otro microservicio no responde.
+Códigos: `200` ok · `201` creada · `204` eliminada · `400` datos inválidos · `401` falta token · `403` el rol del token no tiene permiso (por ejemplo un ANALISTA que intenta cambiar un estado) · `404` no existe · `503` otro microservicio no responde.
 
 ### Ejemplo de solicitud (POST /solicitudes)
 ```json

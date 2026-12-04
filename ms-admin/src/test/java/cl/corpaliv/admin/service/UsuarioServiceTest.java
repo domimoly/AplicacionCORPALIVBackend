@@ -99,6 +99,20 @@ class UsuarioServiceTest {
         assertEquals("GESTOR", guardado.getRol().getNombre());
     }
 
+    // Si la petición no trae "activo" (llega null), el usuario nuevo queda activo
+    @Test
+    void crear_sinCampoActivo_quedaActivo() {
+        Rol rol = new Rol(1L, "GESTOR", "Gestor");
+        when(usuarioRepository.existsByCorreo("nuevo@ejemplo.cl")).thenReturn(false);
+        when(rolRepository.findById(1L)).thenReturn(Optional.of(rol));
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocacion -> invocacion.getArgument(0));
+
+        UsuarioRequest sinActivo = new UsuarioRequest("Gestor nuevo", "nuevo@ejemplo.cl", "Clave12345", 1L, null);
+        Usuario guardado = usuarioService.crear(sinActivo);
+
+        assertTrue(guardado.isActivo());
+    }
+
     @Test
     void actualizar_sinClaveNueva_mantieneElHashActual() {
         Rol rol = new Rol(1L, "GESTOR", "Gestor");
