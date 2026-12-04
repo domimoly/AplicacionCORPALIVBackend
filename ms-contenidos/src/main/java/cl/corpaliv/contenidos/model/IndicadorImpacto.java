@@ -2,6 +2,8 @@ package cl.corpaliv.contenidos.model;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -59,5 +61,7 @@ public class IndicadorImpacto {
     private LocalDateTime fechaActualizacion;
 
     // true = se muestra en la app
+    // EXPLICAR: si el JSON no trae este campo, queda en false (Jackson 3 lo rechazaba con 400 "no es un JSON válido")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean publicado;
 }

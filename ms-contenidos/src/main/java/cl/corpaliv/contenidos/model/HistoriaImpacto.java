@@ -2,6 +2,8 @@ package cl.corpaliv.contenidos.model;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -47,9 +49,12 @@ public class HistoriaImpacto {
     private String imagenUrl;
 
     // ¿La persona o su familia dio permiso para contar la historia?
+    // EXPLICAR: si el JSON no trae este campo, queda en false (Jackson 3 lo rechazaba con 400 "no es un JSON válido")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean autorizada;
 
     // ¿Se quitaron nombres y datos que permitan reconocer a la persona?
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean anonimizada;
 
     @NotBlank(message = "El estado de publicación es obligatorio")

@@ -1,5 +1,8 @@
 package cl.corpaliv.catalogo.model;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -53,8 +56,11 @@ public class ProductoServicio {
     private String modalidadConsulta;
 
     // ¿Está disponible hoy?
+    // EXPLICAR: si el JSON no trae este campo, queda en false (Jackson 3 lo rechazaba con 400 "no es un JSON válido")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean disponible;
 
     // true = se muestra en la app
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean publicado;
 }

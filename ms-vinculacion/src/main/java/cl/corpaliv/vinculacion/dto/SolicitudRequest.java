@@ -2,6 +2,8 @@ package cl.corpaliv.vinculacion.dto;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -42,9 +44,12 @@ public class SolicitudRequest {
 
     private Long productoId;
 
+    // EXPLICAR: si el JSON no trae este campo, queda en false (Jackson 3 lo rechazaba con 400 "no es un JSON válido")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean prioritario;
 
     // @AssertTrue = el valor DEBE ser true; si no, la petición se rechaza con 400
     @AssertTrue(message = "Debes aceptar la política de privacidad")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
     private boolean aceptaPrivacidad;
 }
