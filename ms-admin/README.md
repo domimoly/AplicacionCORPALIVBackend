@@ -66,7 +66,15 @@ curl.exe http://localhost:9091/programas/admin -H "Authorization: Bearer <pega a
 - El token dura 8 horas (`jwt.expiracion-horas`) y lleva: `sub` (correo), `rol`, `nombre`.
 - Roles: **ADMIN** administra usuarios y gestiona todo; **GESTOR** gestiona contenidos y solicitudes; **ANALISTA** solo lee las solicitudes y las listas `/admin`; **COLABORADOR** (se registra solo) únicamente ve y modifica su propia cuenta. Cada microservicio revisa el rol del token.
 - El registro no recibe el rol: siempre crea un COLABORADOR. En el perfil tampoco se puede cambiar el correo ni el rol.
-- Recuperar la clave: el código de 6 dígitos se guarda con hash, vence a los 15 minutos, se usa una sola vez y se anula tras 5 intentos fallidos. Con `recuperacion.mostrar-codigo=true` (modo demostración, no hay servicio de correo) la respuesta de `/auth/recuperar` trae el código; en un sistema real va en `false` y se envía por correo.
+- Recuperar la clave: el código de 6 dígitos se guarda con hash, vence a los 15 minutos, se usa una sola vez y se anula tras 5 intentos fallidos. Si el **correo está configurado** (ver más abajo), el código se **envía por correo** a la persona. Con `recuperacion.mostrar-codigo=true` (modo demostración) la respuesta de `/auth/recuperar` además trae el código, para poder probar sin correo; con el correo configurado va en `false`.
+
+### Configurar el correo (opcional)
+El correo **no viene configurado** (y el servicio funciona igual, en modo demostración). Para activarlo:
+1. Copiar `application-local.properties.example` con el nombre `application-local.properties` (en la carpeta `ms-admin`).
+2. Completar ahí el servidor de correo, el usuario y la **clave de aplicación** (con Gmail: verificación en 2 pasos y "contraseñas de aplicaciones"). Cada persona escribe su propia clave en su computador.
+3. Reiniciar `ms-admin`.
+
+`application-local.properties` está en `.gitignore`: **nunca se sube a GitHub**. La clave no se escribe en el código ni en este README. También se puede usar variables de entorno (`SPRING_MAIL_HOST`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`, `RECUPERACION_MOSTRAR_CODIGO`). Si el envío falla, el error queda escrito en la consola del servicio y la respuesta a la persona es la misma (así no se revela qué correos existen).
 - Si la clave actual no es correcta al cambiarla en el perfil, responde `400` (no `401`), para que la app no cierre la sesión.
 
 ## Seguridad

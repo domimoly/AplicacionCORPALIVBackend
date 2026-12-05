@@ -34,23 +34,29 @@ public class CuentaService {
 
     static final String MENSAJE_RECUPERACION =
             "Si el correo está registrado, se generó un código de recuperación de 6 dígitos";
+    // Si hay un correo configurado, el código se envía por correo y la respuesta lo dice
+    static final String MENSAJE_ENVIADO =
+            "Si el correo está registrado, te enviamos un código de recuperación de 6 dígitos";
     static final String CODIGO_INVALIDO = "El código no es válido o ya venció";
 
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final CorreoService correoService;
     private final boolean mostrarCodigo;
     private final SecureRandom azar = new SecureRandom();
 
-    // recuperacion.mostrar-codigo (application.properties): true = modo demostración (no hay servicio de correo)
+    // recuperacion.mostrar-codigo (application.properties): true = modo demostración (la respuesta trae el código).
+    // El correo es opcional: si no está configurado, 'correoService' no envía nada.
     public CuentaService(UsuarioRepository usuarioRepository, RolRepository rolRepository,
-                         PasswordEncoder passwordEncoder, JwtService jwtService,
+                         PasswordEncoder passwordEncoder, JwtService jwtService, CorreoService correoService,
                          @Value("${recuperacion.mostrar-codigo:true}") boolean mostrarCodigo) {
         this.usuarioRepository = usuarioRepository;
         this.rolRepository = rolRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.correoService = correoService;
         this.mostrarCodigo = mostrarCodigo;
     }
 
@@ -92,12 +98,15 @@ public class CuentaService {
             usuario.setCodigoExpira(LocalDateTime.now().plusMinutes(MINUTOS_VALIDEZ_CODIGO));
             usuario.setIntentosCodigo(0);
             usuarioRepository.save(usuario);
+            // Si hay correo configurado se envía el código a la persona (si no, no pasa nada: queda el modo demostración)
+            correoService.enviarCodigoRecuperacion(usuario.getCorreo(), usuario.getNombre(), codigo, MINUTOS_VALIDEZ_CODIGO);
             if (mostrarCodigo) {
                 codigoDemo = codigo;
             }
         }
         // Misma respuesta exista o no el correo
-        return new RecuperarResponse(MENSAJE_RECUPERACION, codigoDemo);
+        String mensaje = correoService.estaConfigurado() ? MENSAJE_ENVIADO : MENSAJE_RECUPERACION;
+        return new RecuperarResponse(mensaje, codigoDemo);
     }
 
     // Paso 2: la persona envía el código y la clave nueva

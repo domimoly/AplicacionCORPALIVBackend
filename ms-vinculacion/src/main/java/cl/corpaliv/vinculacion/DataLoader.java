@@ -41,8 +41,11 @@ public class DataLoader implements CommandLineRunner {
         crearTipo("OTRO", "Otro", "Cualquier otra consulta o forma de colaborar");
 
         // ---------- Solicitudes de ejemplo (FICTICIAS) ----------
-        SolicitudColaboracion empresa = solicitudService.crear(nuevaSolicitud("Empresa Ejemplo S.A.",
-                "contacto@empresa-ejemplo.cl", "ALIANZA_RSE", "Nos interesa conocer cómo sumarnos a la red de empresas aliadas.", null));
+        // En una alianza empresarial la organización es obligatoria
+        SolicitudRequest alianza = nuevaSolicitud("Contacto Empresa Ejemplo",
+                "contacto@empresa-ejemplo.cl", "ALIANZA_RSE", "Nos interesa conocer cómo sumarnos a la red de empresas aliadas.", null);
+        alianza.setOrganizacion("Empresa Ejemplo S.A.");
+        SolicitudColaboracion empresa = solicitudService.crear(alianza);
         solicitudService.cambiarEstado(empresa.getId(),
                 new CambioEstadoRequest(EstadoSolicitud.EN_REVISION, "Estamos revisando tu solicitud."), "gestor@ejemplo.cl");
 

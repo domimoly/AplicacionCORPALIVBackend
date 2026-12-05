@@ -2,6 +2,7 @@ package cl.corpaliv.vinculacion.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
@@ -126,6 +127,53 @@ class SolicitudServiceTest {
         SolicitudColaboracion guardada = solicitudService.crear(crearRequest());
 
         assertEquals("COL-NUEVO2345", guardada.getCodigoSeguimiento());
+    }
+
+    // ---------- organización (solo en alianzas empresariales) ----------
+
+    @Test
+    void crear_alianzaSinOrganizacion_lanzaBadRequestYNoGuarda() {
+        TipoColaboracion tipoAlianza = new TipoColaboracion(3L, "ALIANZA_RSE", "Alianza empresarial", "Empresas");
+        when(tipoRepository.findByCodigo("ALIANZA_RSE")).thenReturn(Optional.of(tipoAlianza));
+        SolicitudRequest request = crearRequest();
+        request.setTipo("alianza_rse");
+        request.setOrganizacion("   ");
+
+        BadRequestException error = assertThrows(BadRequestException.class,
+                () -> solicitudService.crear(request));
+
+        assertEquals("La organización es obligatoria en las alianzas empresariales", error.getMessage());
+        verify(solicitudRepository, never()).save(any());
+    }
+
+    @Test
+    void crear_alianzaConOrganizacion_laGuardaSinEspacios() {
+        TipoColaboracion tipoAlianza = new TipoColaboracion(3L, "ALIANZA_RSE", "Alianza empresarial", "Empresas");
+        when(tipoRepository.findByCodigo("ALIANZA_RSE")).thenReturn(Optional.of(tipoAlianza));
+        when(generadorCodigo.generar()).thenReturn("COL-ABCD2345");
+        when(solicitudRepository.existsByCodigoSeguimiento("COL-ABCD2345")).thenReturn(false);
+        when(solicitudRepository.save(any(SolicitudColaboracion.class))).thenAnswer(invocacion -> invocacion.getArgument(0));
+        SolicitudRequest request = crearRequest();
+        request.setTipo("alianza_rse");
+        request.setOrganizacion("  Empresa Ejemplo S.A. ");
+
+        SolicitudColaboracion guardada = solicitudService.crear(request);
+
+        assertEquals("Empresa Ejemplo S.A.", guardada.getOrganizacion());
+    }
+
+    @Test
+    void crear_enOtroTipoNoGuardaLaOrganizacion() {
+        when(tipoRepository.findByCodigo("DONACION")).thenReturn(Optional.of(tipoDonacion));
+        when(generadorCodigo.generar()).thenReturn("COL-ABCD2345");
+        when(solicitudRepository.existsByCodigoSeguimiento("COL-ABCD2345")).thenReturn(false);
+        when(solicitudRepository.save(any(SolicitudColaboracion.class))).thenAnswer(invocacion -> invocacion.getArgument(0));
+        SolicitudRequest request = crearRequest();
+        request.setOrganizacion("Empresa Ejemplo S.A.");
+
+        SolicitudColaboracion guardada = solicitudService.crear(request);
+
+        assertNull(guardada.getOrganizacion());
     }
 
     @Test

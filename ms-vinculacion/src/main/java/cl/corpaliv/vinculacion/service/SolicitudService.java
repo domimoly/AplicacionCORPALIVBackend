@@ -58,6 +58,13 @@ public class SolicitudService {
         TipoColaboracion tipo = tipoRepository.findByCodigo(request.getTipo().trim().toUpperCase())
                 .orElseThrow(() -> new BadRequestException("El tipo de colaboración indicado no existe"));
 
+        // EXPLICAR: en una alianza empresarial hay que decir QUÉ organización es. En los demás tipos ese dato no se guarda
+        boolean esAlianza = "ALIANZA_RSE".equals(tipo.getCodigo());
+        String organizacion = request.getOrganizacion() == null ? "" : request.getOrganizacion().trim();
+        if (esAlianza && organizacion.isEmpty()) {
+            throw new BadRequestException("La organización es obligatoria en las alianzas empresariales");
+        }
+
         // Validación contra OTROS microservicios (solo si la persona indicó un programa o un producto)
         if (request.getProgramaId() != null && !contenidosClient.existePrograma(request.getProgramaId())) {
             throw new BadRequestException("El programa indicado no existe");
@@ -72,6 +79,7 @@ public class SolicitudService {
         solicitud.setNombre(request.getNombre().trim());
         solicitud.setMedioContacto(request.getMedioContacto().trim());
         solicitud.setTipo(tipo);
+        solicitud.setOrganizacion(esAlianza ? organizacion : null);
         solicitud.setMensaje(request.getMensaje());
         solicitud.setMonto(request.getMonto());
         solicitud.setFechaContacto(request.getFechaContacto());

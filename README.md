@@ -214,7 +214,8 @@ El sistema tiene **4 roles**. `ms-admin` guarda el rol en el token JWT (dato `ro
 
 - **Registro seguro:** `POST /auth/registro` no recibe el rol: el servidor siempre crea la cuenta como COLABORADOR (el rol de menos permisos). Así nadie puede registrarse como administrador.
 - **Recuperar la clave (2 pasos):** `POST /auth/recuperar` genera un código de 6 dígitos y `POST /auth/restablecer` lo usa para cambiar la clave. El código se guarda con hash BCrypt, vence a los 15 minutos, sirve una sola vez y se anula después de 5 intentos equivocados. La respuesta del paso 1 es la misma exista o no el correo.
-- **Modo demostración:** el proyecto no tiene servicio de correo, así que con `recuperacion.mostrar-codigo=true` (en `ms-admin/src/main/resources/application.properties`) la respuesta incluye el código. En un sistema real esa opción va en `false` y el código se envía por correo.
+- **Envío por correo (opcional):** si se configura el correo en `ms-admin/application-local.properties` (archivo local que **no se sube a GitHub**; hay un ejemplo en `application-local.properties.example`), el código se envía al correo de la persona y `recuperacion.mostrar-codigo` se pone en `false`.
+- **Modo demostración:** si el correo no está configurado, con `recuperacion.mostrar-codigo=true` (en `ms-admin/src/main/resources/application.properties`) la respuesta incluye el código para poder probar el flujo sin correo.
 - **Cómo probarlo en Swagger:** hacer login con `analista@ejemplo.cl`, autorizar con el token y probar `PATCH /solicitudes/{id}/estado` en `ms-vinculacion`: responde **403**. Con `gestor@ejemplo.cl` la misma petición responde 200.
 
 ### Programación orientada a objetos en el backend
@@ -241,7 +242,7 @@ Para ejecutar las pruebas de un servicio, desde su carpeta:
 .\mvnw.cmd test
 ```
 
-Cada servicio tiene además su propio `README.md` con los endpoints y cómo probarlos. Hay **117 pruebas en 17 archivos**; las del registro, la recuperación de la clave y el perfil están en `ms-admin` (`CuentaServiceTest` y `CuentaControllerTest`).
+Cada servicio tiene además su propio `README.md` con los endpoints y cómo probarlos. Hay **126 pruebas en 18 archivos**; las del registro, la recuperación de la clave y el perfil están en `ms-admin` (`CuentaServiceTest` y `CuentaControllerTest`).
 
 ## Evidencia de trabajo colaborativo
 

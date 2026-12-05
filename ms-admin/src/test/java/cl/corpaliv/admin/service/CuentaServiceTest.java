@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -52,13 +54,16 @@ class CuentaServiceTest {
     @Mock
     private JwtService jwtService;
 
+    @Mock
+    private CorreoService correoService;
+
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     private CuentaService cuentaService;
 
     @BeforeEach
     void setUp() {
-        cuentaService = new CuentaService(usuarioRepository, rolRepository, passwordEncoder, jwtService, true);
+        cuentaService = new CuentaService(usuarioRepository, rolRepository, passwordEncoder, jwtService, correoService, true);
     }
 
     // Usuario activo con rol GESTOR y la clave "Gestor2026" (sin código de recuperación)
@@ -155,7 +160,7 @@ class CuentaServiceTest {
 
     @Test
     void solicitarRecuperacion_conModoDemoApagado_noDevuelveElCodigo() {
-        CuentaService sinDemo = new CuentaService(usuarioRepository, rolRepository, passwordEncoder, jwtService, false);
+        CuentaService sinDemo = new CuentaService(usuarioRepository, rolRepository, passwordEncoder, jwtService, correoService, false);
         when(usuarioRepository.findByCorreo("gestor@ejemplo.cl")).thenReturn(Optional.of(crearUsuario()));
         when(usuarioRepository.save(any(Usuario.class))).thenAnswer(llamada -> llamada.getArgument(0));
 
@@ -165,6 +170,37 @@ class CuentaServiceTest {
         assertEquals(CuentaService.MENSAJE_RECUPERACION, respuesta.getMensaje());
         // igual se generó y guardó el código
         verify(usuarioRepository).save(any(Usuario.class));
+    }
+
+    @Test
+    void solicitarRecuperacion_conCorreoConfigurado_enviaElCodigoPorCorreoYCambiaElMensaje() {
+        CuentaService conCorreo = new CuentaService(usuarioRepository, rolRepository, passwordEncoder, jwtService, correoService, false);
+        when(usuarioRepository.findByCorreo("gestor@ejemplo.cl")).thenReturn(Optional.of(crearUsuario()));
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(llamada -> llamada.getArgument(0));
+        when(correoService.estaConfigurado()).thenReturn(true);
+
+        RecuperarResponse respuesta = conCorreo.solicitarRecuperacion(new RecuperarRequest("gestor@ejemplo.cl"));
+
+        // el código que se envía por correo es el mismo que quedó guardado (con hash) en el usuario
+        ArgumentCaptor<String> codigoEnviado = ArgumentCaptor.forClass(String.class);
+        verify(correoService).enviarCodigoRecuperacion(eq("gestor@ejemplo.cl"), eq("Gestor demo"),
+                codigoEnviado.capture(), eq(CuentaService.MINUTOS_VALIDEZ_CODIGO));
+        assertTrue(codigoEnviado.getValue().matches("\\d{6}"));
+        ArgumentCaptor<Usuario> guardado = ArgumentCaptor.forClass(Usuario.class);
+        verify(usuarioRepository).save(guardado.capture());
+        assertTrue(passwordEncoder.matches(codigoEnviado.getValue(), guardado.getValue().getCodigoRecuperacionHash()));
+        // con el modo demostración apagado, la respuesta NO trae el código
+        assertNull(respuesta.getCodigoDemo());
+        assertEquals(CuentaService.MENSAJE_ENVIADO, respuesta.getMensaje());
+    }
+
+    @Test
+    void solicitarRecuperacion_conCorreoInexistente_noEnviaNingunCorreo() {
+        when(usuarioRepository.findByCorreo("nadie@ejemplo.cl")).thenReturn(Optional.empty());
+
+        cuentaService.solicitarRecuperacion(new RecuperarRequest("nadie@ejemplo.cl"));
+
+        verify(correoService, never()).enviarCodigoRecuperacion(any(), any(), any(), anyInt());
     }
 
     @Test

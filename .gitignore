@@ -20,3 +20,7 @@ logs/
 
 # Variables y claves locales
 .env
+
+# Datos locales del correo (incluyen una clave): nunca se suben
+application-local.properties
+**/application-local.properties

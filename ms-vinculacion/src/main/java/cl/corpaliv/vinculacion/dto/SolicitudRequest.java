@@ -27,6 +27,10 @@ public class SolicitudRequest {
     @Size(max = 120, message = "El medio de contacto no puede superar los 120 caracteres")
     private String medioContacto;
 
+    // Solo es obligatoria cuando el tipo es ALIANZA_RSE (la regla está en SolicitudService)
+    @Size(max = 100, message = "La organización no puede superar los 100 caracteres")
+    private String organizacion;
+
     // Código del tipo: DONACION, ALIANZA_RSE, VOLUNTARIADO, COMPRA, CAPACITACION u OTRO
     @NotBlank(message = "El tipo de colaboración es obligatorio")
     @Size(max = 30, message = "El tipo no puede superar los 30 caracteres")

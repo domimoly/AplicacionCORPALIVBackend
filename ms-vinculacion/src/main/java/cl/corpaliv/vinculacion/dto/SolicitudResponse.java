@@ -17,6 +17,7 @@ public class SolicitudResponse {
     private String codigoSeguimiento;
     private String nombre;
     private String medioContacto;
+    private String organizacion;
     private String tipo;
     private String mensaje;
     private Integer monto;
@@ -32,7 +33,7 @@ public class SolicitudResponse {
     // Convierte la entidad (tabla) en este DTO
     public static SolicitudResponse desde(SolicitudColaboracion s) {
         return new SolicitudResponse(s.getId(), s.getCodigoSeguimiento(), s.getNombre(), s.getMedioContacto(),
-                s.getTipo().getCodigo(), s.getMensaje(), s.getMonto(), s.getFechaContacto(), s.getProgramaId(),
+                s.getOrganizacion(), s.getTipo().getCodigo(), s.getMensaje(), s.getMonto(), s.getFechaContacto(), s.getProgramaId(),
                 s.getProductoId(), s.isPrioritario(), s.getEstado(), s.getObservacion(),
                 s.getFechaCreacion(), s.getFechaActualizacion());
     }

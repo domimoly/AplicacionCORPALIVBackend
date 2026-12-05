@@ -40,6 +40,10 @@ public class SolicitudColaboracion {
     @Column(nullable = false, length = 120)
     private String medioContacto;
 
+    // Nombre de la empresa u organización. Solo se pide en las alianzas empresariales (ALIANZA_RSE); en los demás tipos queda vacío
+    @Column(length = 100)
+    private String organizacion;
+
     // Muchas solicitudes tienen el mismo tipo. EAGER = el tipo se carga junto con la solicitud
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "tipo_id")

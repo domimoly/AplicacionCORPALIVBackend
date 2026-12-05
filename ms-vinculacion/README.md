@@ -39,7 +39,8 @@ Códigos: `200` ok · `201` creada · `204` eliminada · `400` datos inválidos 
 ### Ejemplo de solicitud (POST /solicitudes)
 ```json
 {
-  "nombre": "Empresa Ejemplo S.A.",
+  "nombre": "Persona Ejemplo",
+  "organizacion": "Empresa Ejemplo S.A.",
   "medioContacto": "contacto@empresa-ejemplo.cl",
   "tipo": "ALIANZA_RSE",
   "mensaje": "Queremos conocer cómo sumarnos.",
@@ -60,6 +61,7 @@ Obligatorios: `nombre`, `medioContacto`, `tipo` y `aceptaPrivacidad` en `true`. 
 - Una solicitud nueva siempre parte en **RECIBIDA** y recibe un código aleatorio tipo `COL-7KQ4M2XA` (imposible de adivinar contando 1, 2, 3...).
 - El **tipo** debe existir. Si se indica `programaId`, debe existir en **ms-contenidos**; si se indica `productoId`, en **ms-catalogo**
   (este servicio los consulta por HTTP). Si el otro servicio está apagado, responde `503` con un mensaje claro.
+- En una **ALIANZA_RSE** la `organizacion` (la empresa) es obligatoria (2 a 100 caracteres). En los demás tipos no se usa y se guarda vacía.
 - Solo existen los 5 estados válidos. Una solicitud **cerrada** (CONCRETADO o DESCARTADO) **no se puede modificar**.
 - Cada cambio de estado queda en el **historial** con el correo del gestor (sale del token).
 - La consulta pública **no devuelve** nombre, contacto ni mensaje: son datos personales y solo los ve un gestor con token.

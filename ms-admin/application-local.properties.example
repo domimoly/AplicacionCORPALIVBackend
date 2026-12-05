@@ -1,0 +1,16 @@
+# EJEMPLO de configuración local del correo. NO escribas tu clave real en este archivo.
+# 1) Copia este archivo con el nombre: application-local.properties  (esa copia no se sube a GitHub)
+# 2) Reemplaza los datos de ejemplo por los tuyos en la copia.
+# 3) Reinicia ms-admin.
+#
+# Con Gmail: activa la verificación en 2 pasos y crea una "contraseña de aplicación" (no es la clave normal de tu correo).
+
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=tu-correo@gmail.com
+spring.mail.password=CLAVE_DE_APLICACION_AQUI
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# Con el correo configurado, el código se envía por correo y ya no se muestra en la respuesta
+recuperacion.mostrar-codigo=false

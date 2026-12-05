@@ -39,6 +39,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
 		</dependency>
+		<!-- Correo: envía el código de recuperación de la clave (solo funciona si se configura el correo, ver README) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
 		<!-- Conector de MySQL -->
 		<dependency>
 			<groupId>com.mysql</groupId>
