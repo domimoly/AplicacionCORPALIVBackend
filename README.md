@@ -155,6 +155,8 @@ Cada carpeta es un proyecto Maven independiente (incluye `mvnw`, no hace falta i
 ./mvnw spring-boot:run            # Linux / Mac
 ```
 
+   En Windows también se pueden encender los 4 de una vez haciendo doble clic en `levantar-backend.bat` (abre cada servicio en su propia ventana; necesita MySQL ya encendido).
+
 2. Se pueden encender los 4 a la vez, porque cada uno usa su propio puerto. El orden recomendado es `ms-admin`, `ms-contenidos`, `ms-catalogo` y por último `ms-vinculacion`: este solo consulta a `ms-contenidos` y `ms-catalogo` (para comprobar que un programa o producto existe) cuando una solicitud trae un programa o un producto, y si ese servicio está apagado en ese momento responde 503.
 3. Probar en Swagger o Postman (ver la sección siguiente): primero `POST /auth/login` en ms-admin y usar el token en los endpoints protegidos.
 
