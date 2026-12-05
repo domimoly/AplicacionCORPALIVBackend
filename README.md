@@ -253,8 +253,8 @@ Commits por persona al momento de escribir esta sección:
 
 | Repositorio | Dominga Ruiz | Javiera Faundez |
 |---|:---:|:---:|
-| [AplicacionCORPALIVBackend](https://github.com/domimoly/AplicacionCORPALIVBackend) (backend) | 6 | 0 |
-| [AplicacionCORPALIV](https://github.com/domimoly/AplicacionCORPALIV) (app) | 39 | 1 |
+| [AplicacionCORPALIVBackend](https://github.com/domimoly/AplicacionCORPALIVBackend) (backend) | 9 | 0 |
+| [AplicacionCORPALIV](https://github.com/domimoly/AplicacionCORPALIV) (app) | 43 | 1 |
 
 El tablero de Trello del proyecto es [CORPALIV - DSY1105](https://trello.com/b/0xajfhos/corpaliv-dsy1105).
 
