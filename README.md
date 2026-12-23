@@ -248,7 +248,7 @@ Para ejecutar las pruebas de un servicio, desde su carpeta:
 .\mvnw.cmd test
 ```
 
-Cada servicio tiene además su propio `README.md` con los endpoints y cómo probarlos. Hay **126 pruebas en 18 archivos**; las del registro, la recuperación de la clave y el perfil están en `ms-admin` (`CuentaServiceTest` y `CuentaControllerTest`).
+Cada servicio tiene además su propio `README.md` con los endpoints y cómo probarlos. Hay **124 pruebas en 17 archivos**; las del registro, la recuperación de la clave y el perfil están en `ms-admin` (`CuentaServiceTest` y `CuentaControllerTest`).
 
 ## Evidencia de trabajo colaborativo
 
