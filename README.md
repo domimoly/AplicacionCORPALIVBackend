@@ -148,7 +148,13 @@ Cada carpeta es un proyecto Maven independiente (incluye `mvnw`, no hace falta i
 
 ## Cómo ejecutar el backend
 
-1. Abrir una terminal en la carpeta de cada servicio y ejecutar:
+1. Definir la clave de los tokens una sola vez en el computador (mínimo 32 caracteres) y abrir una terminal nueva. Si se usa `levantar-backend.bat` no hace falta, porque la crea solo:
+
+```powershell
+setx SECRET "escribe-aqui-una-clave-larga-y-propia"
+```
+
+   Después, abrir una terminal en la carpeta de cada servicio y ejecutar:
 
 ```bash
 .\mvnw.cmd spring-boot:run        # Windows

@@ -78,5 +78,5 @@ El correo **no viene configurado** (y el servicio funciona igual, en modo demost
 - Si la clave actual no es correcta al cambiarla en el perfil, responde `400` (no `401`), para que la app no cierre la sesión.
 
 ## Seguridad
-La clave con la que se firman los tokens es `jwt.secret` (en `application.properties`, o la variable de entorno `SECRET`).
+La clave con la que se firman los tokens viene de la variable de entorno `SECRET` (no está en el repositorio).
 Debe ser **idéntica en todos los microservicios**. Las claves y correos de ejemplo son solo para desarrollo.

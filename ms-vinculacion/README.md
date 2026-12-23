@@ -81,5 +81,5 @@ Para probar `programaId` y `productoId` deben estar encendidos `ms-contenidos` (
 Las direcciones de esos servicios están en `application.properties` (`servicios.contenidos.url` y `servicios.catalogo.url`).
 
 ## Seguridad
-Los tokens JWT se firman en `ms-admin` y este servicio solo los **valida** con la misma clave (`jwt.secret`, o la variable de entorno `SECRET`).
+Los tokens JWT se firman en `ms-admin` y este servicio solo los **valida** con la misma clave (la variable de entorno `SECRET`).
 Pendiente para una versión futura: limitar cuántas solicitudes puede enviar una misma persona (el envío es público).

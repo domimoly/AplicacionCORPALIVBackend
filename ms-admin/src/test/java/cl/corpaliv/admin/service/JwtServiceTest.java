@@ -25,7 +25,7 @@ import cl.corpaliv.admin.model.Usuario;
 // (es lo que hacen ms-contenidos y ms-catalogo). No usa mocks: usa las clases reales.
 class JwtServiceTest {
 
-    private static final String SECRET = "corpaliv_clave_secreta_jwt_proyecto_2026";
+    private static final String SECRET = "clave_solo_para_las_pruebas_unitarias_1234";
 
     private JwtService jwtService;
     private SecretKey clave;
